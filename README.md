@@ -2,9 +2,6 @@
 
 A deterministic, multi-task embedded system that regulates and secures a junction combining a **two-way road**, **pedestrian crossings with call buttons** and a **railway line**. It runs on an **STM32F411** under **FreeRTOS**, and is supervised in real time from a **Tkinter** GUI over a UART link.
 
-> ENIT (Ecole Nationale d'Ingenieurs de Tunis), Electrical Engineering Department, class 3AGE2, 2026-2027.
-> Authors: Nour Khemiri, Nerimen Sahli.
-
 <!-- Add a screenshot of the GUI here: ![Supervision GUI](docs/gui.png) -->
 
 ## Features
