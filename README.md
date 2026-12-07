@@ -112,50 +112,6 @@ Key ideas:
 - Cross the UART lines: adapter `RX` to `PB6`, adapter `TX` to `PB7`. Do not connect the adapter's VCC.
 - If the computer has a single free USB port, flash the board, then power it from a phone charger and keep the TTL adapter on the computer.
 
-## Repository layout
-
-```
-.
-├── Core/
-│   ├── Inc/                 headers (traffic_fsm.h, traffic_light.h, pedestrian_light.h,
-│   │                        train_interruption.h, uart_comm.h, ...)
-│   └── Src/
-│       ├── main.c           initialisation, scheduler start, EXTI callback dispatch
-│       ├── traffic_fsm.c    FSM task, semaphores, train sequence, shared status
-│       ├── traffic_light.c  car lights
-│       ├── pedestrian_light.c  pedestrian lights and button (EXTI, debounce)
-│       ├── train_interruption.c  buzzer, servo barriers (PWM), IR sensors
-│       └── uart_comm.c      USART1, status task, command reception
-├── RTOS/                    FreeRTOS kernel (ARM_CM4F port, heap_4)
-├── Drivers/                 STM32 HAL and CMSIS
-├── gui/gui.py               Tkinter supervision GUI
-└── docs/                    specification, screenshots
-```
-
-## Build and flash the firmware
-
-1. Open the project in **STM32CubeIDE** and build it.
-2. Check these settings if the build fails:
-   - `FreeRTOSConfig.h`: `configUSE_MUTEXES 1`, `configSUPPORT_DYNAMIC_ALLOCATION 1`, `configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY 5`, and the three handler mappings (`vPortSVCHandler` to `SVC_Handler`, `xPortPendSVHandler` to `PendSV_Handler`, `xPortSysTickHandler` to `SysTick_Handler`).
-   - `stm32f4xx_hal_conf.h`: `HAL_UART_MODULE_ENABLED` defined, and `stm32f4xx_hal_uart.c` present in the project.
-   - All interrupt priorities used with FreeRTOS calls are 5 or less urgent.
-3. Flash the board, then wire the UART as described above.
-
-## Run the supervision GUI
-
-Requirements: Python 3.8 or newer with Tkinter, and **pyserial**.
-
-```bash
-pip install pyserial
-python gui/gui.py            # the USB serial port is detected automatically
-python gui/gui.py COM5       # or force a port (Windows example)
-```
-
-- **Windows**: install the driver of your adapter chip (CH340, CP210x, FTDI). The port appears as `COMx` in Device Manager.
-- **macOS**: the port appears as `/dev/cu.usbserial-...`. If Tkinter is missing, use Python from python.org or `brew install python-tk`.
-- Only one program can hold the serial port at a time, so close any serial terminal first.
-- The window has a **Port** drop-down (Auto or a specific port) and **Day / Night** buttons.
-
 ## UART protocol
 
 Plain ASCII lines ending with a newline, 115200 baud, 8N1.
@@ -192,6 +148,3 @@ Example: `S,D,G,G,R,O,0,0,0,24`
 - The train position in the GUI is estimated from the two sensors only.
 - The 3 s warning duration before the barriers close is a placeholder.
 
-## License
-
-Academic project. Add a license file before publishing if you want others to reuse the code.
